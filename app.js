@@ -61,7 +61,7 @@ import {
   matchGameView,
   questView,
 } from "./maru-quest-views.js";
-import { quranPlanView } from "./maru-quran-view.js";
+import { applyQuranChrome, quranPlanView, resolveQuranLang } from "./maru-quran-view.js";
 import {
   adminView,
   challengeView,
@@ -2362,8 +2362,10 @@ function renderRoute() {
   main.classList.toggle("home-route", route === "home");
   main.classList.toggle("quran-route", route === "quran");
   activateNav(route);
+  const quranLang = route === "quran" ? resolveQuranLang(value) : null;
+  applyQuranChrome(quranLang);
   if (route === "home") main.innerHTML = maruHomeView(maruCtx());
-  else if (route === "quran") main.innerHTML = quranPlanView();
+  else if (route === "quran") main.innerHTML = quranPlanView(quranLang);
   else if (route === "guided") {
     const lesson = lessons.find((item) => item.id === value);
     if (!lesson) main.innerHTML = notFoundView();
