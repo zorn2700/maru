@@ -87,7 +87,7 @@ function videoHref(seconds) {
 }
 
 function timeChip(station, t) {
-  const inner = `<span aria-hidden="true">◷</span>${esc(station.time)}`;
+  const inner = `${esc(station.time)}`;
   const href = videoHref(station.seconds);
   if (!href) {
     return `<span class="quran-time" title="${t.timing}">${inner}</span>`;
@@ -142,7 +142,7 @@ export function quranPlanView(lang = "ru") {
         <p class="quran-hero-lead">${esc(quranHero.lead)}</p>
         <p class="quran-hero-quote">${esc(quranHero.quote)}</p>
         <div class="qp-cta quran-cta">
-          <button class="continue-button" type="button" data-quran-scroll="quran-station-1"><span aria-hidden="true">${t.play}</span> ${t.start}</button>
+          <button class="continue-button" type="button" data-quran-scroll="quran-station-1">${t.start}</button>
           <button type="button" data-quran-scroll="quran-week">${t.week}</button>
           <button type="button" data-quran-scroll="quran-kit">${t.kit}</button>
         </div>
@@ -165,9 +165,9 @@ export function quranPlanView(lang = "ru") {
           <blockquote>${esc(quranStory.quote)}</blockquote>
         </article>
         <div class="quran-principles">
-          ${quranPrinciples.map((principle) => `
+          ${quranPrinciples.map((principle, index) => `
             <article class="quran-principle">
-              <span class="quran-principle-icon" aria-hidden="true">${principle.icon}</span>
+              <span class="quran-principle-icon" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
               <div>
                 <strong>${esc(principle.title)}</strong>
                 <span>${esc(principle.text)}</span>

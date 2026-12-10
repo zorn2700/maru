@@ -14,7 +14,7 @@ export default defineConfig({
     { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: "python3 -m http.server 8012 --directory site",
+    command: "python3 -m http.server 8012 --directory .",
     url: "http://127.0.0.1:8012",
     reuseExistingServer: !process.env.CI,
   },

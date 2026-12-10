@@ -10,9 +10,9 @@ main.quran-route {
 }
 
 main.quran-route .quran-page {
-  direction: rtl;
-  text-align: right;
-  font-family: var(--font-arabic);
+  --quran-font: var(--font-arabic);
+  text-align: start;
+  font-family: var(--quran-font);
   color: var(--qp-ink);
   overflow-x: clip;
 }
@@ -48,7 +48,7 @@ main.quran-route .quran-page {
 }
 
 .quran-page .quran-hero h1 {
-  font-family: var(--font-arabic);
+  font-family: var(--quran-font);
   font-size: clamp(2.05rem, 5vw, 3.55rem);
   line-height: 1.42;
   margin-bottom: .55rem;
@@ -87,7 +87,7 @@ main.quran-route .quran-page {
 }
 
 .quran-cta button {
-  font-family: var(--font-arabic);
+  font-family: var(--quran-font);
   font-size: .93rem;
 }
 
@@ -105,7 +105,7 @@ main.quran-route .quran-page {
 }
 
 .quran-stats .qp-stat span {
-  font-family: var(--font-arabic);
+  font-family: var(--quran-font);
   font-size: .84rem;
 }
 
@@ -239,7 +239,7 @@ main.quran-route .quran-page {
   border-radius: 999px;
   background: var(--qp-paper);
   color: var(--qp-emerald);
-  font-family: var(--font-arabic);
+  font-family: var(--quran-font);
   font-size: .82rem;
   font-weight: 700;
   line-height: 1.5;
@@ -454,10 +454,10 @@ a.quran-time:hover {
   border-bottom: 2px solid var(--qp-gold);
   background: linear-gradient(to bottom, var(--qp-nav-1), var(--qp-nav-2));
   color: #f3ecd9;
-  font-family: var(--font-arabic);
+  font-family: var(--quran-font);
   font-size: .9rem;
   font-weight: 700;
-  text-align: right;
+  text-align: start;
   white-space: nowrap;
 }
 
@@ -468,7 +468,7 @@ a.quran-time:hover {
   color: var(--qp-ink);
   font-size: .9rem;
   line-height: 1.85;
-  text-align: right;
+  text-align: start;
   vertical-align: top;
 }
 
@@ -629,7 +629,7 @@ a.quran-time:hover {
   position: relative;
   z-index: 1;
   margin-top: 1rem;
-  font-family: var(--font-arabic);
+  font-family: var(--quran-font);
 }
 
 /* --------------------------------------------------------------------------
@@ -809,3 +809,11 @@ a.quran-time:hover {
     box-shadow: none;
   }
 }
+
+/* Русская версия и переключатель языка */
+main.quran-route .quran-page[lang="ru"] { --quran-font: var(--font-sans); }
+.quran-page[lang="ru"] :is(h1, h2, h3) { font-family: var(--quran-font); }
+.quran-page[lang="ru"] .quran-table td:nth-child(2) { white-space: normal; }
+.quran-lang { display: inline-flex; gap: 4px; margin-bottom: 18px; padding: 4px; border: 1px solid rgba(241, 202, 114, .45); border-radius: 999px; }
+.quran-lang a { padding: .3rem 1.1rem; border-radius: 999px; color: #f3ecd9; text-decoration: none; }
+.quran-lang a[aria-current] { background: var(--qp-gold-light); color: #1d1607; font-weight: 700; }

@@ -5,11 +5,11 @@
   "type": "module",
   "description": "Maru 2.0 — офлайн-академия египетского арабского для русскоговорящих",
   "scripts": {
-    "dev": "python3 -m http.server 8012 --directory site",
+    "dev": "python3 -m http.server 8012 --directory .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "node --check site/app.js && node --check site/maru-core.js && node --check site/maru-views.js && node --check site/maru-data.js && node --check site/maru-quest.js && node --check site/maru-quest-views.js && node --check site/maru-extras.js && node --check site/maru-extras-views.js && node --check site/maru-stories-data.js && node --check site/sw.js"
+    "check": "node --check app.js && node --check maru-core.js && node --check maru-views.js && node --check maru-data.js && node --check maru-quest.js && node --check maru-quest-views.js && node --check maru-extras.js && node --check maru-extras-views.js && node --check maru-stories-data.js && node --check maru-quran-data.js && node --check maru-quran-data-ru.js && node --check maru-quran-view.js && node --check sw.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",

@@ -50,9 +50,8 @@ export function homeView(ctx) {
   const skills = ProgressEngine.skillScores(state);
   const avgSkill = Math.round(skills.reduce((sum, item) => sum + item.score, 0) / skills.length);
   const name = (state.learnerName || "").trim();
-  const hour = new Date().getHours();
-  const greetingRu = hour < 5 ? "Доброй ночи" : hour < 12 ? "Доброе утро" : hour < 18 ? "Добрый день" : "Добрый вечер";
-  const greetingAr = hour < 5 ? "ليلة سعيدة" : hour < 12 ? "صباح الخير" : "مساء الخير";
+  const greetingRu = "Ассаляму алейкум";
+  const greetingAr = "السلام عليكم";
   const nextGoal = levelGoals.find((item) => item.id === (nextLesson?.level || "A0")) || levelGoals[0];
 
   const stats = [
@@ -67,16 +66,16 @@ export function homeView(ctx) {
   ];
 
   const doors = [
-    { route: "quran", icon: "📖", title: "Коран: план заучивания", count: "10 станций", desc: "Пошаговая система заучивания и закрепления: доска, стирание, разбивка слов, связка аятов, охлаждение, недельный повтор, интонация, семидневный круг, показ и великое чтение.", links: [["quran/ru", "По-русски"], ["quran/ar", "بالعربية"]] },
-    { route: "quest", icon: "🗺️", title: "Maru Quest", count: "12 миров · 3 игры", desc: "Пройдите путь от первого звука до сертификата: звёзды, боссы-экзамены и мини-игры на настоящих словах курса.", links: [["quest", "Карта пути"], ["arcade", "Аркада"], ["achievements", "Достижения"]] },
-    { route: "course", icon: "📖", title: "Курс по модулям", count: `${lessons.length} уроков`, desc: "От первых слов до уверенных диалогов. Аудио, карточки и пошаговые задания в одном месте.", links: [["course", "Модули"], ["programs", "Программы"], ["exams", "Экзамены"]] },
-    { route: "basics", icon: "🔤", title: "Местоимения и времена", count: "8 форм · 5 времён", desc: "Все местоимения и все времена одного глагола на одном экране — без лишних переходов.", links: [["reference", "Шпаргалка"], ["verbs", "Глаголы"], ["grammar", "Грамматика"]] },
-    { route: "practice", icon: "⚡", title: "Тренажёры", count: "4 режима", desc: "Карточки, умное повторение, спряжение глаголов и аудирование с обратной связью.", links: [["practice/smart", "Повторение"], ["practice/listen", "Аудирование"], ["challenge", "Вызов дня"]] },
-    { route: "conversation", icon: "💬", title: "Живые диалоги", count: `${conversationScenarios.length} ситуаций`, desc: "Поговори по-египетски: кафе, такси, рынок, дом и ещё десятки настоящих сценариев.", links: [["conversation", "Начать диалог"], ["practice/speak", "Произношение"]] },
-    { route: "dictionary", icon: "📚", title: "Умный словарь", count: `${vocab.length} слов`, desc: "Поиск по русскому, арабскому и латинице. Добавляйте слова в дневник и слушайте произношение.", links: [["dictionary", "Открыть словарь"], ["notebook", "Дневник слов"]] },
-    { route: "library", icon: "🎧", title: "Аудио и учебник", count: "46 треков", desc: "Аудиокурс, учебник PDF и все записи уроков доступны офлайн после загрузки.", links: [["library", "Библиотека"], ["offline", "Офлайн-копия"]] },
-    { route: "progress", icon: "📈", title: "Прогресс", count: `${progress}% курса`, desc: "Уровни, XP, серия дней и достижения — видно, как растёт ваш египетский.", links: [["progress", "Отчёт"], ["certificate", "Сертификат"]] },
-    { route: "settings", icon: "⚙️", title: "Настройки", count: "тема · звук · данные", desc: "Тема, скорость речи, резервная копия и настройки приватности — всё под рукой.", links: [["settings", "Настройки"], ["admin", "Редактор"]] },
+    { route: "quran", title: "Коран: план заучивания", count: "10 станций", desc: "Пошаговая система заучивания и закрепления: доска, стирание, разбивка слов, связка аятов, охлаждение, недельный повтор, интонация, семидневный круг, показ и великое чтение.", links: [["quran/ru", "По-русски"], ["quran/ar", "بالعربية"]] },
+    { route: "quest", title: "Maru Quest", count: "12 миров · 3 игры", desc: "Пройдите путь от первого звука до сертификата: звёзды, боссы-экзамены и мини-игры на настоящих словах курса.", links: [["quest", "Карта пути"], ["arcade", "Аркада"], ["achievements", "Достижения"]] },
+    { route: "course", title: "Курс по модулям", count: `${lessons.length} уроков`, desc: "От первых слов до уверенных диалогов. Аудио, карточки и пошаговые задания в одном месте.", links: [["course", "Модули"], ["programs", "Программы"], ["exams", "Экзамены"]] },
+    { route: "basics", title: "Местоимения и времена", count: "8 форм · 5 времён", desc: "Все местоимения и все времена одного глагола на одном экране — без лишних переходов.", links: [["reference", "Шпаргалка"], ["verbs", "Глаголы"], ["grammar", "Грамматика"]] },
+    { route: "practice", title: "Тренажёры", count: "4 режима", desc: "Карточки, умное повторение, спряжение глаголов и аудирование с обратной связью.", links: [["practice/smart", "Повторение"], ["practice/listen", "Аудирование"], ["challenge", "Вызов дня"]] },
+    { route: "conversation", title: "Живые диалоги", count: `${conversationScenarios.length} ситуаций`, desc: "Поговори по-египетски: кафе, такси, рынок, дом и ещё десятки настоящих сценариев.", links: [["conversation", "Начать диалог"], ["practice/speak", "Произношение"]] },
+    { route: "dictionary", title: "Умный словарь", count: `${vocab.length} слов`, desc: "Поиск по русскому, арабскому и латинице. Добавляйте слова в дневник и слушайте произношение.", links: [["dictionary", "Открыть словарь"], ["notebook", "Дневник слов"]] },
+    { route: "library", title: "Аудио и учебник", count: "46 треков", desc: "Аудиокурс, учебник PDF и все записи уроков доступны офлайн после загрузки.", links: [["library", "Библиотека"], ["offline", "Офлайн-копия"]] },
+    { route: "progress", title: "Прогресс", count: `${progress}% курса`, desc: "Уровни, XP, серия дней и достижения — видно, как растёт ваш египетский.", links: [["progress", "Отчёт"], ["certificate", "Сертификат"]] },
+    { route: "settings", title: "Настройки", count: "тема · звук · данные", desc: "Тема, скорость речи, резервная копия и настройки приватности — всё под рукой.", links: [["settings", "Настройки"], ["admin", "Редактор"]] },
   ];
 
   return `
@@ -97,7 +96,6 @@ export function homeView(ctx) {
       <p class="qp-hero-tag">${esc(nextGoal.ru)} · <span class="arabic" lang="ar" dir="rtl">${esc(nextGoal.ar)}</span></p>
 
       <form class="qp-hero-search" id="qpHeroSearch" role="search">
-        <span aria-hidden="true">⌕</span>
         <label class="sr-only" for="qpHeroInput">Поиск по курсу</label>
         <input id="qpHeroInput" type="search" autocomplete="off" placeholder="Найти слово, урок или фразу…">
         <button class="qp-btn-gold" type="submit">Найти</button>
@@ -105,12 +103,12 @@ export function homeView(ctx) {
 
       <div class="qp-cta" aria-label="Быстрый старт">
         <button class="continue-button" type="button" data-open-lesson="${esc(nextLesson?.id || "m1l1")}">
-          <span aria-hidden="true">▶</span> ${done ? "Продолжить" : "Начать"} <span class="continue-arrow" aria-hidden="true">→</span>
+          ${done ? "Продолжить" : "Начать"} <span class="continue-arrow" aria-hidden="true">→</span>
         </button>
         <button type="button" data-route="course">Все уроки</button>
-        <button type="button" data-route="quest">🗺 Квест</button>
-        <button type="button" data-route="basics">🔤 Местоимения и времена</button>
-        <button type="button" data-route="conversation">💬 Поговорить</button>
+        <button type="button" data-route="quest">Квест</button>
+        <button type="button" data-route="basics">Местоимения и времена</button>
+        <button type="button" data-route="conversation">Поговорить</button>
       </div>
     </div>
   </section>
@@ -130,15 +128,15 @@ export function homeView(ctx) {
         <p>Десять дверей курса: слушайте, читайте, повторяйте и говорите. Каждый раздел возвращает вас к живой египетской речи.</p>
       </header>
       <div class="qp-doors">
-        ${doors.map((door) => `
+        ${doors.map((door, index) => `
           <div class="qp-door">
             <button class="qp-door-main" type="button" data-route="${esc(door.route)}">
-              <span class="qp-door-icon" aria-hidden="true">${door.icon}</span>
+              <span class="qp-door-icon" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
               <span class="qp-door-title">${esc(door.title)}<em class="qp-door-count">${esc(door.count)}</em></span>
               <span class="qp-door-desc">${esc(door.desc)}</span>
             </button>
             <div class="qp-door-links">
-              ${door.links.map(([route, label]) => `<button type="button" data-route="${esc(route)}">${esc(label)} →</button>`).join("")}
+              ${door.links.map(([route, label]) => `<button type="button" data-route="${esc(route)}">${esc(label)}</button>`).join("")}
             </div>
           </div>`).join("")}
       </div>
@@ -160,10 +158,10 @@ export function homeView(ctx) {
         </div>
         <div class="continue-card-actions">
           <button class="primary-button" type="button" data-open-lesson="${esc(nextLesson?.id || "m1l1")}">
-            <span aria-hidden="true">▶</span> ${done ? "Продолжить" : "Начать"} <span class="continue-arrow" aria-hidden="true">→</span>
+            ${done ? "Продолжить" : "Начать"} <span class="continue-arrow" aria-hidden="true">→</span>
           </button>
           <button class="soft-button" type="button" data-route="course">Все уроки</button>
-          <button class="soft-button" type="button" data-route="basics">🔤 Местоимения и времена</button>
+          <button class="soft-button" type="button" data-route="basics">Местоимения и времена</button>
         </div>
       </div>
     </section>
@@ -176,19 +174,16 @@ export function homeView(ctx) {
       </header>
       <div class="home-tiles">
         <button class="home-tile" type="button" data-route="challenge">
-          <span class="home-tile-icon">⚡</span>
           <strong>Тренировка дня</strong>
           <small>${challengeDone} из ${dailyChallenges.length} заданий выполнено</small>
           ${progressBar(Math.round((challengeDone / dailyChallenges.length) * 100))}
         </button>
         <button class="home-tile" type="button" data-route="practice/smart">
-          <span class="home-tile-icon">🧠</span>
           <strong>Повторить</strong>
           <small>${dueCount ? `${dueCount} слов ждут повторения` : "все слова на месте"}</small>
           ${progressBar(dueCount ? 60 : 100)}
         </button>
         <button class="home-tile" type="button" data-route="conversation">
-          <span class="home-tile-icon">💬</span>
           <strong>Поговори по-египетски</strong>
           <small>${conversationScenarios.length} жизненных ситуаций</small>
           ${progressBar(avgSkill)}
@@ -204,7 +199,7 @@ export function homeView(ctx) {
       </header>
       <div class="quest-next-card">
         <div class="quest-next-glow" aria-hidden="true"></div>
-        <div><p class="eyebrow">Новое · 2026</p><h2>🗺️ Maru Quest и 🎮 Аркада</h2><p class="muted">12 миров, 36 уроков, экзамены-боссы и коллекция из 26 достижений.</p></div>
+        <div><p class="eyebrow">Новое · 2026</p><h2>Maru Quest и Аркада</h2><p class="muted">12 миров, 36 уроков, экзамены-боссы и коллекция из 26 достижений.</p></div>
         <div class="quest-head-actions"><button class="primary-button" type="button" data-route="quest">Открыть квест →</button><button class="soft-button" type="button" data-route="arcade">Играть</button></div>
       </div>
     </section>
@@ -241,7 +236,7 @@ export function homeView(ctx) {
           <div class="home-progress-ring" style="--progress:${progress}">
             <strong>${progress}%</strong><small>курс пройден</small>
           </div>
-          <p class="muted small">${done} из ${lessons.length} уроков · 🔥 ${state.streak || 0} дней подряд</p>
+          <p class="muted small">${done} из ${lessons.length} уроков · ${state.streak || 0} дней подряд</p>
           <div class="skill-mini-grid">
             ${skills.map((skill) => `<div class="skill-mini" title="${esc(skill.value)}"><span>${skill.icon || ""}</span><small>${esc(skill.title)}</small><strong>${skill.score}</strong></div>`).join("")}
           </div>
@@ -404,8 +399,8 @@ export function dictionaryView(ctx) {
         </select>
       </label>
       <button class="filter-button ${filters.favoritesOnly ? "active" : ""}" type="button" data-dict-favorites>★ Избранное (${favorites.length})</button>
-      <button class="filter-button" type="button" data-dict-history>🕘 История</button>
-      <button class="filter-button ${filters.weakOnly ? "active" : ""}" type="button" data-dict-weak>⚠ Слабые слова</button>
+      <button class="filter-button" type="button" data-dict-history>История</button>
+      <button class="filter-button ${filters.weakOnly ? "active" : ""}" type="button" data-dict-weak>Слабые слова</button>
     </div>
     <div class="dictionary-list-row">
       <label>Списки
@@ -542,7 +537,7 @@ export function progressView(ctx) {
       ${next.lesson ? `<p><strong>${esc(next.ru)}:</strong> «${esc(next.lesson.title)}» · ${esc(next.lesson.level)} <button class="link-button" type="button" data-route="guided/${esc(next.lesson.id)}">Открыть →</button></p>` : ""}
       ${weak.length ? `<p class="muted">Слова, которые пока даются труднее всего:</p>
         <div class="weak-word-list">${weak.map((item) => `<button class="weak-word" type="button" data-route="dictionary" data-weak-word="${esc(item.ar)}"><span lang="ar" dir="rtl">${esc(item.ar)}</span><small>${esc(item.ru)}</small><span class="weak-count">${item.wrong} ✗</span></button>`).join("")}</div>` : `<p class="muted">Слабых слов пока нет — так держать!</p>`}
-      <button class="soft-button" type="button" data-route="notebook">📓 Мой дневник слов</button>
+      <button class="soft-button" type="button" data-route="notebook">Мой дневник слов</button>
     </section>`;
   })()}`;
 }
@@ -594,12 +589,12 @@ export function maruSettingsExtras(ctx) {
     <h2>Резервная копия</h2>
     <p class="muted">Прогресс, словарь и настройки хранятся только на этом устройстве. Сделайте копию перед очисткой браузера.</p>
     <div class="lesson-actions">
-      <button class="soft-button" type="button" data-route="notebook">📓 Дневник слов и копия</button>
-      <button class="soft-button" type="button" data-route="offline">📴 Офлайн-копия курса</button>
-      <button class="soft-button" type="button" data-route="offline-dictionary">🔎 Словарь без сети</button>
-      <button class="soft-button" type="button" data-route="stories">📖 Истории</button>
-      <button class="soft-button" type="button" data-export-backup>⬇ Простая копия (.json)</button>
-      <button class="soft-button" type="button" data-route="admin">🛠 Редактор контента</button>
+      <button class="soft-button" type="button" data-route="notebook">Дневник слов и копия</button>
+      <button class="soft-button" type="button" data-route="offline">Офлайн-копия курса</button>
+      <button class="soft-button" type="button" data-route="offline-dictionary">Словарь без сети</button>
+      <button class="soft-button" type="button" data-route="stories">Истории</button>
+      <button class="soft-button" type="button" data-export-backup>Простая копия (.json)</button>
+      <button class="soft-button" type="button" data-route="admin">Редактор контента</button>
     </div>
   </section>`;
 }
@@ -620,7 +615,7 @@ export function speakingView(ctx, index = 0) {
   return `
   <header class="page-head">
     <div><p class="eyebrow">Тренажёр произношения</p><h1>Сравните свой голос с образцом</h1><p>Сначала прослушайте носителя, затем запишите себя. Оценка по распознанному тексту не показывает качество звука — поэтому главный инструмент здесь ваше ухо.</p></div>
-    <button class="soft-button" type="button" data-route="recordings">🎙 Мои записи</button>
+    <button class="soft-button" type="button" data-route="recordings">Мои записи</button>
   </header>
 
   <section class="speaking-grid">
@@ -633,7 +628,7 @@ export function speakingView(ctx, index = 0) {
     </article>
     <article class="card speaking-own">
       <p class="eyebrow">Ваша запись</p>
-      <div class="speaking-placeholder" aria-hidden="true">🎙</div>
+      <div class="speaking-placeholder" aria-hidden="true">م</div>
       <p class="muted">Запишите фразу, затем нажмите «Прослушать мою запись» в окне сравнения.</p>
       <button class="soft-button" type="button" data-record-say="${esc(item.ar)}">● Записать себя</button>
     </article>
@@ -650,7 +645,7 @@ export function speakingView(ctx, index = 0) {
       <button class="primary-button" type="button" data-speak-rate="easy">Звучит близко</button>
     </div>
     <div class="speech-check">
-      <button class="soft-button" type="button" data-speech-check="${esc(item.ar)}">🗣 Проверить распознавание</button>
+      <button class="soft-button" type="button" data-speech-check="${esc(item.ar)}">Проверить распознавание</button>
       <p class="muted small">Система попытается распознать вашу речь. Совпадение текста не оценивает качество произношения — это только проверка понятности.</p>
       <div id="speechCheckResult" class="speech-check-result" aria-live="polite"></div>
     </div>
@@ -695,7 +690,7 @@ export function guidedLessonView(ctx, session) {
       <div class="guided-ar" lang="ar" dir="rtl">${esc(item.ar)}</div>
       <div class="guided-audio-actions">
         <button class="primary-button" type="button" data-say="${esc(item.ar)}">▶ Прослушать</button>
-        <button class="soft-button" type="button" data-record-say="${esc(item.ar)}">🎙 Записать себя</button>
+        <button class="soft-button" type="button" data-record-say="${esc(item.ar)}">Записать себя</button>
       </div>
       <p class="muted small">После прослушивания повторите слово вслух, затем запишите и сравните.</p>`;
   } else if (current.id === "usage") {
@@ -714,7 +709,7 @@ export function guidedLessonView(ctx, session) {
       <div class="guided-tr">${esc(item.tr)}</div>
       <div class="guided-audio-actions">
         <button class="primary-button" type="button" data-say="${esc(item.ar)}">▶ Образец</button>
-        <button class="soft-button" type="button" data-record-say="${esc(item.ar)}">🎙 Ваш голос</button>
+        <button class="soft-button" type="button" data-record-say="${esc(item.ar)}">Ваш голос</button>
         <button class="soft-button" type="button" data-route="recordings">Мои записи</button>
       </div>
       <p class="muted small">Сравните запись с образцом. Оценка по тексту распознавания не показывает качество произношения — доверяйте своему уху и постепенной практике.</p>`;
@@ -819,7 +814,7 @@ export function notebookView(ctx) {
   return `
   <header class="page-head">
     <div><p class="eyebrow">Дневник слов · مفكرة الكلمات</p><h1>Мои слова</h1><p>Слова, которые даются труднее всего, собираются здесь автоматически. Их можно записать в свой список и выучить.</p></div>
-    <button class="soft-button" type="button" data-route="dictionary">📖 Открыть словарь</button>
+    <button class="soft-button" type="button" data-route="dictionary">Открыть словарь</button>
   </header>
 
   <section class="card notebook-section">

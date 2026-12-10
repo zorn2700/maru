@@ -1,7 +1,7 @@
 /* Maru 2.0 — Service Worker (PWA) */
 importScripts("./word-audio-manifest.js");
 
-const CACHE = "masri-ru-v18";
+const CACHE = "masri-ru-v20";
 const WORDS = Array.isArray(self.MARU_WORD_AUDIO) ? self.MARU_WORD_AUDIO : [];
 const LESSON_TRACKS = Array.from({ length: 12 }, (_, month) =>
   Array.from({ length: 3 }, (__, index) => `./assets/audio/lessons/lesson-m${month + 1}l${index + 1}.mp3`),
@@ -17,6 +17,7 @@ const CORE = [
   "./quranpedia.css",
   "./maru-glow.css",
   "./maru-quran.css",
+  "./maru-identity.css",
   "./app.js",
   "./course-data.js",
   "./extra-data.js",

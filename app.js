@@ -744,66 +744,66 @@ function verbOfTheDay() {
 const accents = [
   {
     id: "emerald",
-    name: "الموسوعة · زمردي",
-    ar: "زمردي وذهبي",
-    light: { blue: "#0f6b45", soft: "#f1e7d1", navy: "#0b4a31", navy2: "#12694a", deep: "#0b4a31", hero: ["#08301f", "#0f5a3b", "#0a3b28"], glow: "#f1ca72", sand: "#efe5cf" },
-    dark: { blue: "#8fd6b3", soft: "#183c2a", navy: "#f1ca72", navy2: "#d7e3d9", deep: "#14774f", hero: ["#07261a", "#0e4a33", "#082e1f"], glow: "#f1ca72", sand: "#0e1614" },
+    name: "Смарагд",
+    ar: "زمردي هادئ",
+    light: { blue: "#1f6b50", soft: "#e7efe6", navy: "#123b2d", navy2: "#1c5541", deep: "#134b39", hero: ["#092a20", "#124a37", "#0a3024"], glow: "#e7d2a2", sand: "#f2ece1" },
+    dark: { blue: "#8fd3b5", soft: "#16281f", navy: "#e4cf9c", navy2: "#cfe0d3", deep: "#2a7a5d", hero: ["#071a14", "#0d3528", "#071a14"], glow: "#e7d2a2", sand: "#0b1310" },
   },
   {
     id: "blue",
-    name: "Средиземный",
-    ar: "أزرق متوسط",
-    light: { blue: "#1565c0", soft: "#e8f1fb", navy: "#102a43", navy2: "#243b53", deep: "#0d3b66", hero: ["#102a43", "#155799", "#167d87"], glow: "#ffe0a5", sand: "#f6f1e8" },
-    dark: { blue: "#73b4ff", soft: "#18324d", navy: "#d9eaf7", navy2: "#b6cbdc", deep: "#1e4b7a", hero: ["#0b1c2c", "#123f6b", "#135e66"], glow: "#ffe9b8", sand: "#111a22" },
+    name: "Полночь",
+    ar: "أزرق ليلي",
+    light: { blue: "#2b5d7e", soft: "#e6edf1", navy: "#122a38", navy2: "#24495c", deep: "#0f3a4a", hero: ["#0a1f2a", "#144257", "#0a1f2a"], glow: "#dcc79a", sand: "#eef0ec" },
+    dark: { blue: "#8fb8cf", soft: "#16262f", navy: "#e6dcc4", navy2: "#c6d6de", deep: "#2b5d7e", hero: ["#071620", "#0e2f3e", "#071620"], glow: "#dcc79a", sand: "#0b1216" },
   },
   {
     id: "teal",
-    name: "Изумруд",
-    ar: "أخضر زمردي",
-    light: { blue: "#00796b", soft: "#e0f2f1", navy: "#103b3a", navy2: "#1f5d59", deep: "#004d40", hero: ["#083b3a", "#0b6b63", "#2a9d8f"], glow: "#c8f7e8", sand: "#eef6f3" },
-    dark: { blue: "#5de0cf", soft: "#123b38", navy: "#d6f5f1", navy2: "#a8d9d3", deep: "#176b63", hero: ["#062423", "#0a4b46", "#14756c"], glow: "#c8f7e8", sand: "#0e1b19" },
+    name: "Петроль",
+    ar: "أخضر بترولي",
+    light: { blue: "#2f6f68", soft: "#e4efeb", navy: "#123b38", navy2: "#1e5751", deep: "#0f4b46", hero: ["#082924", "#0f4b44", "#082924"], glow: "#d8c79a", sand: "#eff2ec" },
+    dark: { blue: "#85c9bf", soft: "#142a27", navy: "#e5dcc5", navy2: "#c2d8d3", deep: "#2f6f68", hero: ["#061d1a", "#0b3a35", "#061d1a"], glow: "#d8c79a", sand: "#0a1211" },
   },
   {
     id: "violet",
-    name: "Фиалка",
-    ar: "بنفسجي",
-    light: { blue: "#6a1b9a", soft: "#f3e8fb", navy: "#2f1b4a", navy2: "#4a2b6b", deep: "#4a148c", hero: ["#2b1246", "#5b2a86", "#8e44ad"], glow: "#f2d7ff", sand: "#f6f0f8" },
-    dark: { blue: "#c58bff", soft: "#32204a", navy: "#eeddfb", navy2: "#cbb4df", deep: "#6d3d9e", hero: ["#1b0d2d", "#3d1c5c", "#64347f"], glow: "#f2d7ff", sand: "#17101f" },
+    name: "Баклажан",
+    ar: "بنفسجي داكن",
+    light: { blue: "#6c4b7d", soft: "#efe8f2", navy: "#2e2236", navy2: "#4a3855", deep: "#3f2a4a", hero: ["#231a29", "#432f4f", "#231a29"], glow: "#d9c7a6", sand: "#f2eee9" },
+    dark: { blue: "#c2a3d1", soft: "#291f30", navy: "#e7dccb", navy2: "#d0c0d8", deep: "#6c4b7d", hero: ["#160f1b", "#2f2039", "#160f1b"], glow: "#d9c7a6", sand: "#100b13" },
   },
   {
     id: "amber",
     name: "Шафран",
-    ar: "أصفر زعفراني",
-    light: { blue: "#b45309", soft: "#fff1dc", navy: "#3d2a12", navy2: "#5a3d1b", deep: "#92400e", hero: ["#3b2410", "#8a4b16", "#c27c2c"], glow: "#ffe4b0", sand: "#fbf3e5" },
-    dark: { blue: "#fbbf24", soft: "#3d2a12", navy: "#fcebd0", navy2: "#dfc5a2", deep: "#a16207", hero: ["#241407", "#5a3210", "#8c5a1f"], glow: "#ffe4b0", sand: "#1b140c" },
+    ar: "زعفراني",
+    light: { blue: "#9a6b2f", soft: "#f4ecdd", navy: "#3a2a16", navy2: "#5a4326", deep: "#7a5322", hero: ["#2c1f10", "#5e431f", "#2c1f10"], glow: "#e2cc9c", sand: "#f6f0e4" },
+    dark: { blue: "#d9b06a", soft: "#332616", navy: "#efe3cc", navy2: "#dbc7a6", deep: "#9a6b2f", hero: ["#1b1309", "#3f2d16", "#1b1309"], glow: "#e2cc9c", sand: "#14100a" },
   },
   {
     id: "rose",
-    name: "Роза",
-    ar: "وردي",
-    light: { blue: "#be185d", soft: "#fce7f0", navy: "#431025", navy2: "#63213b", deep: "#9d174d", hero: ["#3d0f22", "#8e1d4a", "#c94f7c"], glow: "#ffd6e5", sand: "#fbf0f4" },
-    dark: { blue: "#ff8fbb", soft: "#42192b", navy: "#ffe0ec", navy2: "#e5b9cb", deep: "#9d174d", hero: ["#280815", "#5e132f", "#8d3151"], glow: "#ffd6e5", sand: "#1d1014" },
+    name: "Пыльная роза",
+    ar: "وردي ترابي",
+    light: { blue: "#9c5766", soft: "#f2e6e6", navy: "#3a2228", navy2: "#5a3740", deep: "#7d3f4c", hero: ["#2a171c", "#542f39", "#2a171c"], glow: "#e0c9a8", sand: "#f5efea" },
+    dark: { blue: "#d7a0ab", soft: "#332025", navy: "#eddfd9", navy2: "#dcc4c6", deep: "#9c5766", hero: ["#1a0f12", "#3b2229", "#1a0f12"], glow: "#e0c9a8", sand: "#130d0f" },
   },
   {
     id: "ocean",
-    name: "Океан",
-    ar: "أزرق محيطي",
-    light: { blue: "#0369a1", soft: "#e0f2fe", navy: "#0c2f44", navy2: "#174a63", deep: "#075985", hero: ["#082f49", "#075985", "#0e7490"], glow: "#bae6fd", sand: "#edf5f9" },
-    dark: { blue: "#5cc8ff", soft: "#0d3145", navy: "#d7f0ff", navy2: "#a8cfe3", deep: "#0e6b9e", hero: ["#041e2f", "#064663", "#0a667a"], glow: "#bae6fd", sand: "#0b1720" },
+    name: "Сланец",
+    ar: "أزرق حجري",
+    light: { blue: "#3a6b83", soft: "#e4edf1", navy: "#15303c", navy2: "#28505f", deep: "#1d4b5c", hero: ["#0b222b", "#164353", "#0b222b"], glow: "#d6c7a6", sand: "#edf1ef" },
+    dark: { blue: "#8fb9c9", soft: "#16282f", navy: "#e6dcc6", navy2: "#c4d5da", deep: "#3a6b83", hero: ["#07161c", "#0f303b", "#07161c"], glow: "#d6c7a6", sand: "#0a1215" },
   },
   {
     id: "forest",
-    name: "Лес",
-    ar: "أخضر غامق",
-    light: { blue: "#2f6f2f", soft: "#e8f4e5", navy: "#173b1c", navy2: "#2a5730", deep: "#1b5e20", hero: ["#102b14", "#1f5a28", "#3f7d3a"], glow: "#d7f5c9", sand: "#eff5eb" },
-    dark: { blue: "#7ed87e", soft: "#17351b", navy: "#e1f7de", navy2: "#b8d9b5", deep: "#2f7a35", hero: ["#0a1b0d", "#153c1c", "#28602c"], glow: "#d7f5c9", sand: "#101810" },
+    name: "Олива",
+    ar: "زيتوني",
+    light: { blue: "#55703f", soft: "#e9eee1", navy: "#25311c", navy2: "#3e5130", deep: "#43592f", hero: ["#1a2314", "#334322", "#1a2314"], glow: "#d9cba0", sand: "#f1f2e8" },
+    dark: { blue: "#a9c48a", soft: "#232b1a", navy: "#e8e2cc", navy2: "#cdd6b8", deep: "#55703f", hero: ["#10150b", "#26331a", "#10150b"], glow: "#d9cba0", sand: "#0d110a" },
   },
   {
     id: "graphite",
-    name: "Графит",
-    ar: "رمادي فحمي",
-    light: { blue: "#475569", soft: "#e9eef3", navy: "#1e293b", navy2: "#334155", deep: "#334155", hero: ["#111827", "#334155", "#546b82"], glow: "#e2e8f0", sand: "#f1f3f5" },
-    dark: { blue: "#b6c7d9", soft: "#263442", navy: "#eef4f9", navy2: "#c4d2de", deep: "#475569", hero: ["#0b1119", "#1f2a37", "#3b4b5c"], glow: "#e2e8f0", sand: "#11161c" },
+    name: "Уголь",
+    ar: "فحمي",
+    light: { blue: "#5a5a55", soft: "#ecebe6", navy: "#232320", navy2: "#3d3d38", deep: "#3a3a35", hero: ["#1a1a18", "#333330", "#1a1a18"], glow: "#d8cbb0", sand: "#f1efe9" },
+    dark: { blue: "#bdbdb2", soft: "#272622", navy: "#e8e4d8", navy2: "#cfcdc3", deep: "#5a5a55", hero: ["#10100f", "#282824", "#10100f"], glow: "#d8cbb0", sand: "#0e0e0c" },
   },
 ];
 
@@ -833,12 +833,14 @@ function setTheme() {
   if (state.surface === "cool") sand = dark ? "#0e1720" : "#eef3f7";
   else if (state.surface === "plain") sand = dark ? "#121212" : "#f6f6f6";
   set("--sand", sand);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? sand : colors.navy);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0a2a20" : colors.navy);
   const themeButton = document.querySelector("#qpThemeButton");
   if (themeButton) {
     const nextTheme = state.theme === "light" ? "dark" : state.theme === "dark" ? "system" : "light";
     const label = nextTheme === "dark" ? "Тёмный режим" : nextTheme === "system" ? "Системный режим" : "Светлый режим";
-    themeButton.textContent = dark ? "☾" : "☀";
+    themeButton.innerHTML = dark
+      ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8 8 0 1 1 9.8 4a6.4 6.4 0 0 0 10.2 10.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`
+      : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
     themeButton.setAttribute("aria-label", `Переключить тему: ${label}`);
     themeButton.title = label;
   }

@@ -1,0 +1,778 @@
+/* ==========================================================================
+   Maru 2.0 — «سكينة» · الهوية البصرية الهادئة
+   طبقة تُحمّل أخيرًا: زمردي عميق، ورق عاجي، ذهب مطفأ، وخطوط أكثر أناقة.
+   لا تغيّر بنية الصفحات ولا الأصناف — فقط المظهر، وبأقل قدر من الرموز.
+   ========================================================================== */
+
+:root {
+  /* الأسطح والحبر */
+  --qp-bg: #f2ece1;
+  --qp-paper: #fbf7ee;
+  --qp-paper-2: #fffdf7;
+  --qp-ink: #232b26;
+  --qp-muted: #6b695c;
+  --qp-muted-2: #837f70;
+  --qp-line: #e1d7c5;
+
+  /* الزمردي والذهب المطفأ */
+  --qp-emerald: #134b39;
+  --qp-green: #1f6b50;
+  --qp-green-hi: #2a7a5d;
+  --qp-gold: #c2a063;
+  --qp-gold-light: #e7d2a2;
+  --qp-gold-tx: #7c5f2a;
+
+  /* الترويسة والهيرو والتذييل */
+  --qp-nav-1: #0f3d2e;
+  --qp-nav-2: #0a2a20;
+  --qp-hero-1: #092a20;
+  --qp-hero-2: #124a37;
+  --qp-hero-3: #0a3024;
+  --qp-footer: #0a2a20;
+
+  /* الظلال والحدود */
+  --qp-shadow: 0 24px 56px rgba(42, 34, 20, .10);
+  --qp-shadow-soft: 0 1px 2px rgba(42, 34, 20, .05);
+  --qp-shadow-hover: 0 28px 64px rgba(42, 34, 20, .14);
+  --qp-focus: #1f6b50;
+
+  /* الخطوط */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", "Scheherazade New", "Traditional Arabic", "Segoe UI", Tahoma, serif;
+
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --qp-bg: #0b1310;
+  --qp-paper: #121c17;
+  --qp-paper-2: #16221c;
+  --qp-ink: #ece7d8;
+  --qp-muted: #a7a598;
+  --qp-muted-2: #8d8b80;
+  --qp-line: #26332c;
+
+  --qp-emerald: #e4cf9c;
+  --qp-green: #8fd3b5;
+  --qp-green-hi: #2a7a5d;
+  --qp-gold: #c9a867;
+  --qp-gold-light: #ead6a5;
+  --qp-gold-tx: #e2c88f;
+
+  --qp-nav-1: #0d3528;
+  --qp-nav-2: #082018;
+  --qp-hero-1: #071a14;
+  --qp-hero-2: #0d3528;
+  --qp-hero-3: #071a14;
+  --qp-footer: #081d16;
+
+  --qp-shadow: 0 24px 56px rgba(0, 0, 0, .34);
+  --qp-shadow-soft: none;
+  --qp-shadow-hover: 0 28px 64px rgba(0, 0, 0, .40);
+  --qp-focus: #e2c88f;
+
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   الأساس: ورق عاجي، شبكة هندسية خفيفة، وخط عرض أنيق
+   -------------------------------------------------------------------------- */
+
+html { background: var(--qp-bg); }
+
+body {
+  background-color: var(--sand, var(--qp-bg));
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--qp-gold) 13%, transparent) 1px, transparent 0),
+    radial-gradient(circle at 100% -12%, color-mix(in srgb, var(--qp-green) 9%, transparent), transparent 34rem),
+    radial-gradient(circle at -6% 42%, color-mix(in srgb, var(--qp-gold) 11%, transparent), transparent 28rem);
+  background-size: 30px 30px, auto, auto;
+  color: var(--qp-ink);
+  font-family: var(--font-sans);
+}
+
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--qp-gold) 12%, transparent) 1px, transparent 0),
+    radial-gradient(circle at 100% -12%, color-mix(in srgb, var(--qp-green) 7%, transparent), transparent 34rem),
+    radial-gradient(circle at -6% 42%, color-mix(in srgb, var(--qp-gold) 7%, transparent), transparent 28rem);
+}
+
+@media (min-width: 701px) {
+  body { background-attachment: fixed; }
+}
+
+h1, h2, h3, h4,
+.page-head h1,
+.section-head h2,
+.qp-section-head h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .005em;
+}
+
+.arabic,
+[lang="ar"],
+.person-ar,
+.quran-page h1,
+.quran-page h2,
+.quran-page h3 {
+  font-family: var(--font-arabic);
+}
+
+::selection { background: color-mix(in srgb, var(--qp-gold) 38%, transparent); }
+
+/* --------------------------------------------------------------------------
+   الترويسة: زمردي ثابت، نص بلا أيقونات، وحدّ ذهبي رفيع
+   -------------------------------------------------------------------------- */
+
+.topbar {
+  border-bottom: 1px solid color-mix(in srgb, var(--qp-gold) 72%, transparent);
+  background: linear-gradient(to bottom, var(--qp-nav-1), var(--qp-nav-2));
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--qp-gold) 18%, transparent);
+  backdrop-filter: none;
+}
+
+.brand strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  letter-spacing: .02em;
+}
+
+.brand-mark {
+  border: 1px solid color-mix(in srgb, var(--qp-gold) 72%, transparent);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 24%, color-mix(in srgb, var(--qp-gold) 24%, transparent), transparent 62%),
+    linear-gradient(150deg, var(--qp-nav-1), var(--qp-nav-2));
+  box-shadow: none;
+}
+
+.qp-top-link {
+  min-width: 64px;
+  padding: .55rem .6rem .5rem;
+  color: color-mix(in srgb, #f4eddc 82%, transparent);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+/* نص فقط: إخفاء أيقونات القائمة العلوية لتخفيف الرموز */
+.qp-top-link svg { display: none; }
+
+.qp-top-link:hover,
+.qp-top-link:focus-visible {
+  background: rgba(255, 255, 255, .06);
+  color: var(--qp-gold-light);
+  transform: none;
+}
+
+.qp-top-link.active { color: var(--qp-gold-light); }
+
+.qp-top-link.active::after {
+  bottom: 4px;
+  width: 24px;
+  height: 1px;
+  border-radius: 0;
+  background: var(--qp-gold);
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid color-mix(in srgb, var(--qp-gold) 48%, transparent);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--qp-gold-light);
+  font-size: .98rem;
+}
+
+.icon-button:hover {
+  background: color-mix(in srgb, var(--qp-gold) 16%, transparent);
+  color: #fff;
+  transform: none;
+}
+
+.icon-button svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.qp-hero-search > svg,
+.qp-hero-search > span[aria-hidden="true"] { display: none; }
+
+/* --------------------------------------------------------------------------
+   الهيرو: لمسة محراب هادئة بدل الذرات والمدارات
+   -------------------------------------------------------------------------- */
+
+.qp-hero {
+  margin-top: -18px;
+  padding: 42px 20px 94px;
+  color: #f4eddc;
+  background:
+    radial-gradient(ellipse at 50% -28%, color-mix(in srgb, var(--qp-gold) 30%, transparent), transparent 58%),
+    linear-gradient(165deg, var(--qp-hero-1) 0%, var(--qp-hero-2) 56%, var(--qp-hero-3) 100%) !important;
+  animation: none !important;
+}
+
+.qp-hero::before {
+  width: min(92vw, 1180px);
+  height: min(92vw, 1180px);
+  left: 50%;
+  top: -78%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 42%, color-mix(in srgb, var(--qp-gold) 16%, transparent) 42.2% 42.6%, transparent 42.8%),
+    radial-gradient(circle, transparent 0 55%, color-mix(in srgb, var(--qp-gold) 10%, transparent) 55.2% 55.5%, transparent 55.7%);
+  animation: none !important;
+}
+
+.qp-hero::after { display: none !important; }
+.qp-dust { display: none !important; }
+
+.qp-logo-wrap {
+  width: 98px;
+  height: 98px;
+  margin: 2px auto 18px;
+}
+
+.qp-logo-orbit,
+.qp-orb { display: none; }
+
+.qp-logo-core {
+  width: 90px;
+  height: 90px;
+  border: 1px solid color-mix(in srgb, var(--qp-gold) 66%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--qp-gold-light);
+  font-size: 2.15rem;
+  text-shadow: none;
+  box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--qp-gold) 9%, transparent);
+}
+
+.qp-hero h1 {
+  margin-bottom: .5rem;
+  color: #fffaf0;
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 4.6vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: .005em;
+  line-height: 1.24;
+  text-shadow: none;
+}
+
+.qp-hero-tag {
+  color: color-mix(in srgb, #f4eddc 88%, transparent);
+  font-size: .97rem;
+  line-height: 1.95;
+}
+
+.qp-hero-tag .arabic { color: var(--qp-gold-light); }
+
+/* الشرائح الصغيرة فوق العناوين */
+.qp-kicker {
+  display: inline-block;
+  margin: 0 0 .5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--qp-gold-tx);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.qp-kicker::before,
+.qp-kicker::after { content: none; }
+
+.qp-hero .qp-kicker {
+  margin-bottom: .8rem;
+  color: var(--qp-gold-light);
+}
+
+.quran-page .qp-kicker {
+  letter-spacing: .03em;
+  text-transform: none;
+}
+
+/* البحث والأزرار داخل الهيرو */
+.qp-hero-search {
+  border: 1px solid color-mix(in srgb, var(--qp-gold) 24%, var(--qp-line));
+  border-radius: 10px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .22);
+}
+
+.qp-btn-gold {
+  border: 1px solid #a8884d;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #dcc287, #c2a063);
+  color: #241b0c;
+  box-shadow: none;
+}
+
+.qp-btn-gold:hover { background: #c2a063; }
+
+.qp-cta { gap: 9px; }
+
+.qp-cta button,
+.qp-cta a {
+  min-height: 42px;
+  gap: 7px;
+  border: 1px solid color-mix(in srgb, var(--qp-gold) 42%, transparent);
+  border-radius: 8px;
+  background: transparent;
+  color: color-mix(in srgb, #f4eddc 92%, transparent);
+  font-size: .87rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+.qp-cta button:hover,
+.qp-cta a:hover {
+  border-color: var(--qp-gold);
+  background: color-mix(in srgb, var(--qp-gold) 14%, transparent);
+  color: #fff;
+  transform: none;
+}
+
+.continue-button,
+.qp-cta .continue-button {
+  border: 1px solid #a8884d;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #e0c78f, #c2a063) !important;
+  background-image: linear-gradient(180deg, #e0c78f, #c2a063) !important;
+  color: #241b0c;
+  box-shadow: none;
+  animation: none !important;
+}
+
+.continue-button::after { display: none !important; }
+.continue-button:hover { animation: none !important; background: #c2a063 !important; }
+
+/* --------------------------------------------------------------------------
+   شريط الإحصاءات
+   -------------------------------------------------------------------------- */
+
+.qp-stats {
+  border: 1px solid var(--qp-line);
+  border-top: 1px solid color-mix(in srgb, var(--qp-gold) 55%, var(--qp-line));
+  border-radius: 12px;
+  box-shadow: var(--qp-shadow-soft);
+}
+
+.qp-stat { padding: 1.15rem .6rem 1rem; }
+
+.qp-stat b {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--qp-emerald);
+}
+
+.qp-stat span { color: var(--qp-muted); }
+
+/* --------------------------------------------------------------------------
+   العناوين والأقسام
+   -------------------------------------------------------------------------- */
+
+.qp-section { padding-top: 3rem; }
+
+.qp-section-head { max-width: 780px; margin-bottom: 1.8rem; }
+
+.qp-section-head h2 {
+  color: var(--qp-emerald);
+  font-size: clamp(1.55rem, 3.2vw, 1.95rem);
+  line-height: 1.45;
+}
+
+.qp-section-head p {
+  max-width: 60ch;
+  margin-inline: auto;
+  color: var(--qp-muted);
+  line-height: 1.95;
+}
+
+.eyebrow,
+.section-kicker {
+  color: var(--qp-gold-tx);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   أبواب الأقسام: أرقام مطبعية بدل الإيموجي
+   -------------------------------------------------------------------------- */
+
+.qp-doors { gap: 18px; }
+
+.qp-door {
+  border: 1px solid var(--qp-line);
+  border-radius: 12px;
+  background: var(--qp-paper);
+  box-shadow: none;
+  transition: border-color .25s, box-shadow .25s;
+}
+
+.qp-door::before {
+  height: 1px;
+  background: color-mix(in srgb, var(--qp-gold) 70%, transparent);
+  opacity: .55;
+}
+
+.qp-door::after { display: none !important; }
+
+.qp-door:hover,
+.qp-door:focus-within {
+  transform: none !important;
+  border-color: color-mix(in srgb, var(--qp-gold) 52%, var(--qp-line));
+  box-shadow: var(--qp-shadow-soft);
+}
+
+.qp-door-main { padding: 1.5rem 1.3rem 1rem; gap: .5rem; }
+
+.qp-door-icon {
+  width: auto;
+  height: auto;
+  padding: 0;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--qp-gold-tx);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  line-height: 1.4;
+}
+
+.qp-door-title {
+  font-family: var(--font-display);
+  color: var(--qp-emerald);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.qp-door-count { color: var(--qp-gold-tx); font-size: .76rem; }
+
+.qp-door-desc { color: var(--qp-muted); font-size: .89rem; line-height: 1.9; }
+
+.qp-door-links button {
+  color: var(--qp-green);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+.qp-door-links button:hover { text-decoration: none; color: var(--qp-gold-tx); }
+
+/* --------------------------------------------------------------------------
+   البطاقات والأزرار العامة
+   -------------------------------------------------------------------------- */
+
+.card, .home-tile, .module-card, .scenario-card, .challenge-card, .dictionary-entry,
+.quiz-card, .notebook-section, .offline-card, .feature-card, .media-card, .pdf-card,
+.chart-card, .exam-card, .culture-card, .writing-card, .speaking-grid, .listening-lab,
+.quran-story, .quran-principle, .quran-station, .quran-kit, .quran-challenge {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.card:hover, .module-card:hover, .scenario-card:hover, .challenge-card:hover,
+.feature-card:hover, .media-card:hover, .exam-card:hover, .culture-card:hover {
+  border-color: color-mix(in srgb, var(--qp-gold) 42%, var(--qp-line));
+}
+
+.primary-button,
+.pill-button {
+  border: 1px solid var(--qp-nav-1);
+  border-radius: 8px;
+  background: var(--qp-nav-1);
+  color: #fbf7ee;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.primary-button:hover,
+.pill-button:hover { background: var(--qp-nav-2); border-color: var(--qp-nav-2); color: #fff; }
+
+.soft-button {
+  border: 1px solid var(--qp-line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--qp-gold) 9%, var(--qp-paper));
+  color: var(--qp-emerald);
+  font-weight: 600;
+}
+
+.soft-button:hover {
+  border-color: color-mix(in srgb, var(--qp-gold) 48%, var(--qp-line));
+  background: color-mix(in srgb, var(--qp-gold) 14%, var(--qp-paper));
+}
+
+.chip, .maru-chip {
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--qp-gold) 16%, var(--qp-paper));
+  color: var(--qp-gold-tx);
+  font-weight: 600;
+}
+
+.progress-track { background: color-mix(in srgb, var(--qp-line) 80%, transparent); }
+
+.progress-fill {
+  background: linear-gradient(90deg, var(--qp-green), var(--qp-gold));
+}
+
+.mini-icon-button,
+.speak-button {
+  border-color: var(--qp-line);
+  color: var(--qp-green);
+  border-radius: 8px;
+}
+
+.mini-icon-button:hover,
+.mini-icon-button.is-favorite {
+  background: var(--qp-gold);
+  color: #241b0c;
+}
+
+/* العناصر القديمة التي تستخدم لون التمييز كخلفية: نص داكن في الوضع الليلي */
+html[data-theme="dark"] .audio-main-button,
+html[data-theme="dark"] .audio-dock-button.active,
+html[data-theme="dark"] .audio-row.playing .audio-row-play,
+html[data-theme="dark"] .tense-tabs button.active,
+html[data-theme="dark"] .daily-badge,
+html[data-theme="dark"] .academy-steps article > strong {
+  color: #0b1a14;
+}
+
+.home-tile-icon,
+.feature-icon,
+.offline-status-icon,
+.quran-principle-icon,
+.scenario-icon,
+.challenge-icon,
+.skill-icon,
+.skill-mini span,
+.achievement-icon,
+.achievement-card-icon,
+.program-icon,
+.program-topic-icon,
+.game-tile-icon {
+  filter: grayscale(1);
+  opacity: .62;
+}
+
+.speaking-placeholder {
+  font-family: var(--font-arabic);
+  color: var(--qp-emerald);
+}
+
+/* --------------------------------------------------------------------------
+   شريط التنقل السفلي: كلمات فقط
+   -------------------------------------------------------------------------- */
+
+.bottom-nav {
+  border: 1px solid var(--qp-line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--qp-paper) 94%, transparent);
+  box-shadow: 0 18px 42px rgba(24, 24, 12, .12);
+  backdrop-filter: blur(18px) saturate(1.05);
+}
+
+.bottom-nav button {
+  border-radius: 9px;
+  color: var(--qp-muted);
+  place-items: center;
+  align-content: center;
+}
+
+.bottom-nav button small {
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.bottom-nav button.active {
+  background: color-mix(in srgb, var(--qp-green) 11%, var(--qp-paper));
+  color: var(--qp-emerald);
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   الجداول والحوارات والتذييل
+   -------------------------------------------------------------------------- */
+
+.plan-table,
+.plan-table table,
+table {
+  border-radius: 10px;
+}
+
+.plan-table th,
+table th {
+  background: var(--qp-nav-1);
+  color: #fbf7ee;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.plan-table tbody tr:nth-child(even),
+table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--qp-gold) 5%, var(--qp-paper));
+}
+
+.plan-table tbody tr:hover td,
+table tbody tr:hover td {
+  background: color-mix(in srgb, var(--qp-green) 5%, var(--qp-paper));
+}
+
+.sheet-dialog, .media-dialog, .pdf-dialog, .palette-dialog {
+  border: 1px solid var(--qp-line);
+  border-radius: 14px;
+  box-shadow: var(--qp-shadow);
+}
+
+.toast {
+  border-radius: 8px;
+  background: var(--qp-nav-1);
+  color: #fbf7ee;
+}
+
+.qp-footer {
+  border-top: 1px solid color-mix(in srgb, var(--qp-gold) 55%, transparent);
+  background: var(--qp-footer);
+}
+
+.qp-footer h3 {
+  color: var(--qp-gold-light);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.qp-footer-links button { color: #c9d3cb; }
+
+.qp-footer-links button:hover {
+  color: var(--qp-gold-light);
+  text-decoration: none;
+}
+
+.qp-footer-bottom { border-top-color: color-mix(in srgb, var(--qp-gold) 24%, transparent); }
+
+/* --------------------------------------------------------------------------
+   صفحة القرآن: إزالة الزخارف الثقيلة
+   -------------------------------------------------------------------------- */
+
+.quran-emblem { display: none !important; }
+
+.quran-page .quran-hero { padding-top: 26px; }
+
+.quran-page .quran-lang {
+  border: 1px solid color-mix(in srgb, var(--qp-gold) 34%, transparent);
+  border-radius: 7px;
+  background: transparent;
+}
+
+.quran-page .quran-lang a { border-radius: 5px; color: #f4eddc; font-size: .8rem; }
+
+.quran-page .quran-lang a[aria-current] {
+  background: color-mix(in srgb, var(--qp-gold) 22%, transparent);
+  color: var(--qp-gold-light);
+}
+
+.quran-hero-quote {
+  border: 1px solid color-mix(in srgb, var(--qp-gold) 26%, transparent);
+  border-radius: 8px;
+  background: transparent;
+}
+
+.quran-page .quran-story,
+.quran-page .quran-principle,
+.quran-page .quran-station,
+.quran-page .quran-kit,
+.quran-page .quran-challenge {
+  border-radius: 12px;
+}
+
+.quran-principle-icon {
+  border-radius: 8px;
+  background: transparent;
+  border-color: color-mix(in srgb, var(--qp-gold) 28%, var(--qp-line));
+  font-family: var(--font-display);
+}
+
+.quran-page .quran-station::before { height: 1px; }
+
+.quran-time { border-radius: 6px; }
+.quran-map { border-radius: 10px; }
+.quran-map button { border-radius: 7px; }
+.quran-challenge::after { content: none !important; }
+.quran-challenge { border-radius: 12px; }
+
+/* --------------------------------------------------------------------------
+   إيقاف تأثيرات maru-glow القديمة لصالح هوية أهدأ
+   -------------------------------------------------------------------------- */
+
+#main > * { animation: none !important; }
+
+.qp-door:hover,
+.game-tile:hover,
+.quest-node-card:hover,
+.match-card:hover,
+.od-card:hover,
+.story-card:hover,
+.story-vocab-chip:hover,
+.story-choice:hover:not(:disabled) {
+  transform: none !important;
+}
+
+.qp-cta button:not(.continue-button):hover,
+.qp-door-main:hover .qp-door-icon { text-shadow: none !important; }
+
+/* --------------------------------------------------------------------------
+   الاستجابة
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .qp-hero { padding: 28px 12px 82px; }
+  .qp-logo-wrap { width: 78px; height: 78px; margin-bottom: 12px; }
+  .qp-logo-core { width: 72px; height: 72px; font-size: 1.75rem; }
+  .qp-hero h1 { font-size: 1.8rem; }
+  .qp-kicker { letter-spacing: .1em; }
+  .qp-door-main { padding: 1.3rem 1rem .85rem; }
+  .bottom-nav { border-radius: 12px; }
+  .bottom-nav button small { font-size: .7rem; }
+}
+
+@media (max-width: 390px) {
+  .qp-hero h1 { font-size: 1.62rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qp-hero,
+  .qp-hero::before,
+  .qp-door,
+  .qp-station,
+  .quran-principle,
+  .bottom-nav,
+  .icon-button {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  body { background: #fff; }
+  .qp-hero { background: #fff !important; color: #000; }
+  .topbar, .bottom-nav, .qp-footer { display: none !important; }
+}
