@@ -61,6 +61,7 @@ import {
   matchGameView,
   questView,
 } from "./maru-quest-views.js";
+import { quranPlanView } from "./maru-quran-view.js";
 import {
   adminView,
   challengeView,
@@ -1212,6 +1213,7 @@ function activateNav(route) {
   if (["module", "lesson", "guided", "library", "media", "colors", "programs", "program", "grammar", "culture", "writing", "dictionary", "offline-dictionary"].includes(route)) root = "course";
   else if (route === "verb") root = "course";
   else if (["phrases", "reference", "basics", "exams", "exam", "challenge", "colors", "arcade", "achievements"].includes(route)) root = "practice";
+  else if (route === "quran") root = "quran";
   else if (route === "quest") root = "quest";
   else if (["progress", "recordings", "certificate", "notebook", "admin", "offline"].includes(route)) root = "settings";
   else if (["conversation", "stories", "story"].includes(route)) root = "conversation";
@@ -2358,8 +2360,10 @@ function notFoundView() {
 function renderRoute() {
   const [route, value] = getRoute();
   main.classList.toggle("home-route", route === "home");
+  main.classList.toggle("quran-route", route === "quran");
   activateNav(route);
   if (route === "home") main.innerHTML = maruHomeView(maruCtx());
+  else if (route === "quran") main.innerHTML = quranPlanView();
   else if (route === "guided") {
     const lesson = lessons.find((item) => item.id === value);
     if (!lesson) main.innerHTML = notFoundView();
@@ -2657,6 +2661,15 @@ document.addEventListener("click", (event) => {
   // Maru Quest — إغلاق احتفال الترقية
   if (target.hasAttribute("data-level-up-close")) {
     document.querySelector("#levelUpOverlay")?.remove();
+    return;
+  }
+
+  // خطة حفظ القرآن — تمرير داخلي بدون تغيير الهاش
+  if (target.dataset.quranScroll) {
+    document.getElementById(target.dataset.quranScroll)?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+    });
     return;
   }
 

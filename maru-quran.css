@@ -1,0 +1,811 @@
+/* ==========================================================================
+   Maru 2.0 — صفحة خطة حفظ القرآن (المحطات العشر)
+   تُحمّل بعد quranpedia.css لتورث الهوية الزمردية والذهبية وتدعم الوضع الداكن.
+   ========================================================================== */
+
+main.quran-route {
+  width: 100%;
+  max-width: none;
+  padding: 0 0 calc(6.4rem + var(--safe-bottom));
+}
+
+main.quran-route .quran-page {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-arabic);
+  color: var(--qp-ink);
+  overflow-x: clip;
+}
+
+.quran-page .qp-container {
+  width: min(1160px, calc(100% - 40px));
+}
+
+/* --------------------------------------------------------------------------
+   الهيرو
+   -------------------------------------------------------------------------- */
+
+.quran-page .quran-hero {
+  margin-top: -18px;
+  padding: 30px 20px 108px;
+}
+
+.quran-emblem {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 16px;
+  border: 1px solid rgba(241, 202, 114, .6);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(241, 202, 114, .3), transparent 58%),
+    linear-gradient(145deg, var(--qp-nav-1), var(--qp-nav-2));
+  color: var(--qp-gold-light);
+  font-size: 2.6rem;
+  line-height: 1;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .38), inset 0 0 0 6px rgba(216, 164, 85, .1);
+}
+
+.quran-page .quran-hero h1 {
+  font-family: var(--font-arabic);
+  font-size: clamp(2.05rem, 5vw, 3.55rem);
+  line-height: 1.42;
+  margin-bottom: .55rem;
+  text-wrap: balance;
+}
+
+.quran-title-accent {
+  display: block;
+  margin-top: .08em;
+  color: var(--qp-gold-light);
+  font-size: .76em;
+}
+
+.quran-hero-lead {
+  max-width: 830px;
+  margin: 0 auto 1rem;
+  color: rgba(243, 236, 217, .94);
+  font-size: clamp(.98rem, 1.5vw, 1.08rem);
+  line-height: 2.05;
+}
+
+.quran-hero-quote {
+  max-width: 840px;
+  margin: 0 auto 1.45rem;
+  padding: .55rem 1rem;
+  border: 1px dashed rgba(241, 202, 114, .38);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, .16);
+  color: rgba(243, 236, 217, .9);
+  font-size: .88rem;
+  line-height: 1.95;
+}
+
+.quran-cta {
+  gap: 9px;
+}
+
+.quran-cta button {
+  font-family: var(--font-arabic);
+  font-size: .93rem;
+}
+
+.quran-cta .continue-button {
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   شريط الإحصاءات
+   -------------------------------------------------------------------------- */
+
+.quran-stats .qp-stat b {
+  font-family: var(--font-sans);
+  color: var(--qp-emerald);
+}
+
+.quran-stats .qp-stat span {
+  font-family: var(--font-arabic);
+  font-size: .84rem;
+}
+
+/* --------------------------------------------------------------------------
+   المقدمة: القصة + القوانين الثلاثة
+   -------------------------------------------------------------------------- */
+
+.quran-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 18px;
+  margin-top: 2.9rem;
+  align-items: start;
+}
+
+.quran-story {
+  position: relative;
+  padding: 1.55rem 1.65rem 1.4rem;
+  border: 1px solid var(--qp-line);
+  border-top: 4px solid var(--qp-gold);
+  border-radius: 20px;
+  background: var(--qp-paper);
+  box-shadow: var(--qp-shadow-soft);
+}
+
+.quran-story .eyebrow {
+  color: var(--qp-gold-tx);
+}
+
+.quran-story h2 {
+  margin: .15rem 0 .8rem;
+  color: var(--qp-emerald);
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  line-height: 1.5;
+}
+
+.quran-story p {
+  margin: 0 0 .65rem;
+  color: var(--qp-muted);
+  font-size: .95rem;
+  line-height: 2.05;
+}
+
+.quran-story blockquote {
+  margin: 1rem 0 0;
+  padding: .85rem 1rem;
+  border-inline-start: 4px solid var(--qp-gold);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--qp-gold) 9%, var(--qp-paper));
+  color: var(--qp-ink);
+  font-size: .92rem;
+  line-height: 1.95;
+}
+
+.quran-principles {
+  display: grid;
+  gap: 12px;
+}
+
+.quran-principle {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid var(--qp-line);
+  border-radius: 16px;
+  background: var(--qp-paper);
+  box-shadow: var(--qp-shadow-soft);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.quran-principle:hover {
+  transform: translateY(-2px);
+  border-color: var(--qp-gold);
+  box-shadow: var(--qp-shadow-hover);
+}
+
+.quran-principle-icon {
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--qp-gold) 18%, var(--qp-paper));
+  border: 1px solid color-mix(in srgb, var(--qp-gold) 35%, var(--qp-line));
+  font-size: 1.25rem;
+}
+
+.quran-principle strong {
+  display: block;
+  margin-bottom: .1rem;
+  color: var(--qp-emerald);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.quran-principle span:not(.quran-principle-icon) {
+  display: block;
+  color: var(--qp-muted);
+  font-size: .88rem;
+  line-height: 1.9;
+}
+
+/* --------------------------------------------------------------------------
+   خريطة المحطات
+   -------------------------------------------------------------------------- */
+
+.quran-stations-section {
+  scroll-margin-top: 96px;
+}
+
+.quran-map {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 1.7rem;
+  padding: .85rem 1rem;
+  border: 1px dashed var(--qp-line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--qp-gold) 7%, var(--qp-paper));
+}
+
+.quran-map button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: .32rem .7rem;
+  border: 1px solid var(--qp-line);
+  border-radius: 999px;
+  background: var(--qp-paper);
+  color: var(--qp-emerald);
+  font-family: var(--font-arabic);
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: transform .18s, border-color .18s, box-shadow .18s, color .18s;
+}
+
+.quran-map button b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--qp-nav-1), var(--qp-nav-2));
+  color: var(--qp-gold-light);
+  font-family: var(--font-sans);
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.quran-map button:hover {
+  transform: translateY(-1px);
+  border-color: var(--qp-gold);
+  box-shadow: var(--qp-shadow-soft);
+  color: var(--qp-gold-tx);
+}
+
+/* --------------------------------------------------------------------------
+   بطاقات المحطات
+   -------------------------------------------------------------------------- */
+
+.quran-stations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.quran-station {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  min-width: 0;
+  padding: 1.3rem 1.35rem 1.15rem;
+  border: 1px solid var(--qp-line);
+  border-radius: 18px;
+  background: var(--qp-paper);
+  box-shadow: var(--qp-shadow-soft);
+  scroll-margin-top: 96px;
+  overflow: hidden;
+  transition: transform .22s, border-color .22s, box-shadow .22s;
+}
+
+.quran-station::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(to left, var(--qp-green), var(--qp-gold));
+  opacity: .9;
+}
+
+.quran-station:hover {
+  transform: translateY(-3px);
+  border-color: var(--qp-gold);
+  box-shadow: var(--qp-shadow-hover);
+}
+
+.quran-station-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.quran-station-num {
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(241, 202, 114, .24), transparent 58%),
+    linear-gradient(145deg, var(--qp-nav-1), var(--qp-nav-2));
+  color: var(--qp-gold-light);
+  font-family: var(--font-sans);
+  font-size: 1.12rem;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(11, 74, 49, .22);
+}
+
+.quran-station-head h3 {
+  flex: 1;
+  min-width: 0;
+  margin: .15rem 0 0;
+  color: var(--qp-emerald);
+  font-size: 1.16rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.quran-time {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: .1rem;
+  padding: .18rem .55rem;
+  border: 1px solid color-mix(in srgb, var(--qp-gold) 45%, var(--qp-line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--qp-gold) 15%, var(--qp-paper));
+  color: var(--qp-gold-tx);
+  font-family: var(--font-sans);
+  font-size: .73rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.quran-time:hover {
+  background: var(--qp-gold);
+  border-color: var(--qp-gold);
+  color: #1d1607;
+}
+
+.quran-station-desc {
+  margin: .15rem 0 0;
+  color: var(--qp-muted);
+  font-size: .92rem;
+  line-height: 1.98;
+  overflow-wrap: anywhere;
+}
+
+.quran-steps {
+  display: grid;
+  gap: .4rem;
+  margin: .15rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: quran-step;
+}
+
+.quran-steps li {
+  position: relative;
+  padding-inline-start: 2rem;
+  color: var(--qp-ink);
+  font-size: .89rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.quran-steps li::before {
+  counter-increment: quran-step;
+  content: counter(quran-step);
+  position: absolute;
+  inset-inline-start: 0;
+  top: .25rem;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid color-mix(in srgb, var(--qp-green) 30%, var(--qp-line));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--qp-green) 10%, var(--qp-paper));
+  color: var(--qp-emerald);
+  font-family: var(--font-sans);
+  font-size: .66rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.quran-science {
+  margin: .35rem 0 0;
+  padding: .55rem .7rem;
+  border: 1px solid color-mix(in srgb, var(--qp-gold) 28%, var(--qp-line));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--qp-gold) 9%, var(--qp-paper));
+  color: var(--qp-muted);
+  font-size: .79rem;
+  line-height: 1.85;
+}
+
+.quran-science b {
+  color: var(--qp-gold-tx);
+}
+
+/* --------------------------------------------------------------------------
+   الخطة الأسبوعية
+   -------------------------------------------------------------------------- */
+
+.quran-week {
+  scroll-margin-top: 96px;
+}
+
+.quran-page .quran-table {
+  border: 1px solid var(--qp-line);
+  border-radius: 18px;
+  box-shadow: var(--qp-shadow-soft);
+}
+
+.quran-page .quran-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--qp-paper);
+}
+
+.quran-page .quran-table th {
+  padding: .85rem 1rem;
+  border-bottom: 2px solid var(--qp-gold);
+  background: linear-gradient(to bottom, var(--qp-nav-1), var(--qp-nav-2));
+  color: #f3ecd9;
+  font-family: var(--font-arabic);
+  font-size: .9rem;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.quran-page .quran-table td {
+  padding: .78rem 1rem;
+  border-bottom: 1px solid var(--qp-line);
+  background: var(--qp-paper);
+  color: var(--qp-ink);
+  font-size: .9rem;
+  line-height: 1.85;
+  text-align: right;
+  vertical-align: top;
+}
+
+.quran-page .quran-table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--qp-gold) 6%, var(--qp-paper));
+}
+
+.quran-page .quran-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--qp-green) 7%, var(--qp-paper));
+}
+
+.quran-page .quran-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.quran-page .quran-table td:first-child {
+  color: var(--qp-emerald);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quran-page .quran-table td:nth-child(2) {
+  color: var(--qp-gold-tx);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quran-page .quran-table tr.quran-friday td {
+  background: color-mix(in srgb, var(--qp-gold) 13%, var(--qp-paper));
+}
+
+.quran-note {
+  margin: .9rem 0 0;
+  color: var(--qp-muted);
+  font-size: .84rem;
+  line-height: 1.9;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   حقيبة البداية + التحدي
+   -------------------------------------------------------------------------- */
+
+.quran-kit-section {
+  scroll-margin-top: 96px;
+}
+
+.quran-kit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.quran-kit {
+  padding: 1.45rem 1.55rem;
+  border: 1px solid var(--qp-line);
+  border-radius: 20px;
+  background: var(--qp-paper);
+  box-shadow: var(--qp-shadow-soft);
+}
+
+.quran-kit .eyebrow {
+  color: var(--qp-gold-tx);
+}
+
+.quran-kit h2 {
+  margin: .1rem 0 .9rem;
+  color: var(--qp-emerald);
+  font-size: 1.45rem;
+  line-height: 1.5;
+}
+
+.quran-kit ul {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quran-kit li {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  color: var(--qp-muted);
+  font-size: .92rem;
+  line-height: 1.9;
+}
+
+.quran-kit li::before {
+  content: "✓";
+  flex: 0 0 22px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: .18rem;
+  border: 1px solid color-mix(in srgb, var(--qp-green) 30%, var(--qp-line));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--qp-green) 10%, var(--qp-paper));
+  color: var(--qp-emerald);
+  font-family: var(--font-sans);
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.quran-challenge {
+  position: relative;
+  overflow: hidden;
+  padding: 1.55rem 1.6rem;
+  border: 1px solid rgba(216, 164, 85, .45);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 12% -10%, rgba(241, 202, 114, .2), transparent 52%),
+    linear-gradient(135deg, var(--qp-hero-1), var(--qp-hero-2) 58%, var(--qp-hero-3));
+  color: #f3ecd9;
+  box-shadow: var(--qp-shadow);
+}
+
+.quran-challenge::after {
+  content: "۞";
+  position: absolute;
+  inset-inline-end: -14px;
+  bottom: -44px;
+  color: rgba(241, 202, 114, .09);
+  font-size: 10rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.quran-challenge .eyebrow {
+  position: relative;
+  z-index: 1;
+  color: var(--qp-gold-light);
+}
+
+.quran-challenge h2 {
+  position: relative;
+  z-index: 1;
+  margin: .15rem 0 .55rem;
+  color: #fff;
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+  line-height: 1.5;
+}
+
+.quran-challenge p {
+  position: relative;
+  z-index: 1;
+  max-width: 54ch;
+  margin: 0;
+  color: #dce7df;
+  font-size: .93rem;
+  line-height: 2;
+}
+
+.quran-challenge .continue-button {
+  position: relative;
+  z-index: 1;
+  margin-top: 1rem;
+  font-family: var(--font-arabic);
+}
+
+/* --------------------------------------------------------------------------
+   الخاتمة
+   -------------------------------------------------------------------------- */
+
+.quran-dua {
+  margin-top: 2.8rem;
+  padding: 2.4rem 1rem 1rem;
+  border-top: 1px solid var(--qp-line);
+  text-align: center;
+}
+
+.quran-dua blockquote {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--qp-emerald);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 2;
+}
+
+.quran-dua p {
+  max-width: 760px;
+  margin: .55rem auto 0;
+  color: var(--qp-muted);
+  font-size: .9rem;
+  line-height: 1.95;
+}
+
+/* --------------------------------------------------------------------------
+   الاستجابة
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  .quran-intro,
+  .quran-kit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quran-stations {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .quran-page .qp-container {
+    width: calc(100% - 24px);
+  }
+
+  .quran-page .quran-hero {
+    padding: 20px 12px 88px;
+  }
+
+  .quran-emblem {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    font-size: 2rem;
+  }
+
+  .quran-hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .quran-hero-lead {
+    font-size: .92rem;
+  }
+
+  .quran-hero-quote {
+    font-size: .8rem;
+  }
+
+  .quran-cta button {
+    font-size: .82rem;
+  }
+
+  .quran-intro {
+    margin-top: 2.4rem;
+  }
+
+  .quran-story {
+    padding: 1.2rem 1.05rem;
+  }
+
+  .quran-map {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: .7rem;
+    scrollbar-width: thin;
+  }
+
+  .quran-map button {
+    flex: 0 0 auto;
+  }
+
+  .quran-station {
+    padding: 1.1rem 1rem;
+  }
+
+  .quran-station-head {
+    flex-wrap: wrap;
+  }
+
+  .quran-station-head h3 {
+    flex-basis: calc(100% - 52px);
+    font-size: 1.08rem;
+  }
+
+  .quran-time {
+    order: -1;
+  }
+
+  .quran-page .quran-table th,
+  .quran-page .quran-table td {
+    padding: .62rem .65rem;
+    font-size: .8rem;
+  }
+
+  .quran-kit,
+  .quran-challenge {
+    padding: 1.2rem 1.1rem;
+  }
+
+  .quran-dua {
+    padding-top: 2rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .quran-page .quran-hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .quran-station-head h3 {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quran-principle,
+  .quran-station,
+  .quran-map button {
+    transition: none !important;
+  }
+
+  .quran-principle:hover,
+  .quran-station:hover,
+  .quran-map button:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  main.quran-route {
+    padding: 0;
+  }
+
+  .quran-page .quran-hero {
+    color: #000;
+    background: #fff;
+    padding: 10px 0;
+  }
+
+  .quran-cta,
+  .quran-map,
+  .quran-challenge .continue-button,
+  .quran-emblem {
+    display: none !important;
+  }
+
+  .quran-station,
+  .quran-principle,
+  .quran-story,
+  .quran-kit {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
